@@ -12,12 +12,11 @@ public partial class RelatedItemListView : ReactiveUserControl<RelatedItemListVi
 
         this.WhenActivated(disposables =>
         {
-            this.WhenAnyValue(x => x.ViewModel)
+            Observable.Switch(this.WhenAnyValue(x => x.ViewModel)
                 .WhereNotNull()
-                .Select(vm => vm.WhenAnyValue(x => x.IsFullyLoaded, x => x.Total))
-                .Switch()
-                .Where(x => x.Item1)
-                .Subscribe(x => IsVisible = x.Item2 != 0)
+                .Select(vm => vm.WhenAnyValue(x => x.IsFullyLoaded, x => x.Total, (loaded, total) => (loaded, total))))
+                .Where(x => x.loaded)
+                .Subscribe(x => IsVisible = x.total != 0)
                 .DisposeWith(disposables);
         });
     }

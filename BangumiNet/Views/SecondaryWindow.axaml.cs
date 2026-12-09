@@ -20,7 +20,7 @@ public partial class SecondaryWindow : FAAppWindow
         if (SettingProvider.Current.ShowSplashScreenOnWindowStartup)
             SplashScreen = new WindowSplashScreen(this);
 
-        Bind(TitleProperty, this.WhenAnyValue(x => x.SecWindowTabView.SelectedItem)
+        Bind(TitleProperty, Observable.Switch(this.WhenAnyValue(x => x.SecWindowTabView.SelectedItem)
             .OfType<FATabViewItem>()
             .Select(x => x.Content)
             .WhereNotNull()
@@ -28,8 +28,7 @@ public partial class SecondaryWindow : FAAppWindow
             .Select(x => x.Content)
             .WhereNotNull()
             .OfType<ViewModelBase>()
-            .Select(x => x.WhenAnyValue(x => x.Title))
-            .Switch());
+            .Select(x => x.WhenAnyValue(x => x.Title))));
 
         Instances.Add(this);
         Closed += (s, e) => Instances.Remove(this);

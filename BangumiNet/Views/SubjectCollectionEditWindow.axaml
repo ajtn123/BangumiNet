@@ -107,7 +107,7 @@
                             <TextBlock Text="{Binding}" VerticalAlignment="Center" />
                             <Button Content="{ice:FluentIcon Icon=Dismiss}" Grid.Column="1"
                                     CommandParameter="{Binding}" Padding="0"
-                                    Command="{Binding ViewModel.DelTagCommand, RelativeSource={RelativeSource AncestorType=bn:SubjectCollectionEditWindow}}" />
+                                    Command="{Binding ((bn:SubjectCollectionViewModel)DataContext).DelTagCommand, RelativeSource={RelativeSource AncestorType=bn:SubjectCollectionEditWindow}}" />
                         </Grid>
                     </Border>
                 </DataTemplate>
@@ -134,7 +134,7 @@
                                 <Button Content="{Binding}" Grid.Column="1"
                                         BorderThickness="0" Background="Transparent"
                                         CommandParameter="{Binding}" Padding="0"
-                                        Command="{Binding ViewModel.AddRecommendedTagCommand, RelativeSource={RelativeSource AncestorType=bn:SubjectCollectionEditWindow}}" />
+                                        Command="{Binding ((bn:SubjectCollectionViewModel)DataContext).AddRecommendedTagCommand, RelativeSource={RelativeSource AncestorType=bn:SubjectCollectionEditWindow}}" />
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

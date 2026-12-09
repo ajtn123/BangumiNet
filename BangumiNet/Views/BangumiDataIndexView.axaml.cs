@@ -32,10 +32,9 @@ public partial class BangumiDataIndexView : ReactiveUserControl<BangumiDataIndex
 
         this.WhenActivated(disposables =>
         {
-            this.WhenAnyValue(x => x.ViewModel)
+            Observable.Switch(this.WhenAnyValue(x => x.ViewModel)
                 .WhereNotNull()
-                .Select(vm => vm.WhenAnyValue(x => x.Items).WhereNotNull())
-                .Switch()
+                .Select(vm => vm.WhenAnyValue(x => x.Items).WhereNotNull()))
                 .Subscribe(items => IndexGrid.ItemsSource = new DataGridCollectionView(items.Reverse())
                 {
                     GroupDescriptions = { new DataGridPathGroupDescription("Begin.Year") }
