@@ -1,7 +1,6 @@
 ﻿using BangumiNet.Api.ExtraEnums;
 using BangumiNet.Api.P1.Models;
 using BangumiNet.Common;
-using System.Reactive.Disposables;
 using System.Reactive.Linq;
 
 namespace BangumiNet.ViewModels;
@@ -10,7 +9,7 @@ public partial class AiringViewModel : ViewModelBase, IActivatableViewModel
 {
     public AiringViewModel()
     {
-        this.WhenActivated(async (CompositeDisposable disposables) =>
+        this.WhenActivated(async (Action<IDisposable> _) =>
         {
             if (Calendars == null)
             {
